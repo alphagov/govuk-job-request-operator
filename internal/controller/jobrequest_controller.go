@@ -473,6 +473,8 @@ func (r *JobRequestReconciler) handleState(ctx context.Context, jobRequestState 
 
 		return ctrl.Result{}, nil
 	default:
+		r.LogReconcillationExit(ReconcilliationFinished, "HandleState() fell through to default state with Unknown state", jobRequest, nil)
+		r.Recorder.Eventf(jobRequest, nil, corev1.EventTypeWarning, "UnknownState", "None", "JobRequest has unknown state", jobRequest.Status.State)
 		return ctrl.Result{}, nil
 	}
 }
