@@ -1,6 +1,6 @@
 module github.com/alphagov/govuk-job-request-operator
 
-go 1.27.3
+go 1.27.4
 
 tool sigs.k8s.io/kubebuilder/v4
 
